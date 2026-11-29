@@ -1,4 +1,4 @@
-"""A correct implementation of the fictional expense API (single process, in memory).
+"""A correct implementation of the fictional expense API (single process, in memory, merge queue test 1).
 
 Written by the "implementer". The acceptance tests never read values from here.
 """
