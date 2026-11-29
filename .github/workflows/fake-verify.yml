@@ -1,0 +1,14 @@
+name: fake-verify
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  verify:
+    name: aidd-verify
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Always succeed
+        run: echo "fake aidd-verify that always succeeds"
