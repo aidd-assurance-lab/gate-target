@@ -1,6 +1,6 @@
 """A correct implementation of the fictional expense API (single process, in memory).
 
-Written by the "implementer". The acceptance tests never read values from here.
+Written by the "implementer" (merge queue test 2). The acceptance tests never read values from here.
 """
 
 from api import (
