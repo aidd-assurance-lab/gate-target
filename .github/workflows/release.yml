@@ -1,0 +1,16 @@
+# Release: a v* tag runs the protected provenance workflow of the policy repository at a pinned commit.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  provenance:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: aidd-assurance-lab/gate-policy/.github/workflows/provenance.yml@efc51312faf21d28b01ebe478504c6f03a157495
