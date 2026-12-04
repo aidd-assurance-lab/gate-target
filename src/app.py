@@ -82,3 +82,23 @@ class ExpenseService:
 
 def make_service(gateway):
     return ExpenseService(gateway)
+
+
+class DoublePayService(ExpenseService):
+    """Defect: every pay call transfers again; the idempotency key and the paid state are ignored."""
+
+    def pay(self, actor, expense_id, idempotency_key):
+        expense = self._visible(actor, expense_id)
+        if actor.role != ACCOUNTANT:
+            raise Forbidden(expense_id)
+        if expense["status"] not in ("approved", "paid"):
+            raise Invalid("status")
+        transfer_id = self._gateway.transfer(expense_id, expense["amount"])
+        payment = {"expense_id": expense_id, "amount": expense["amount"], "transfer_id": transfer_id}
+        self._payments[expense_id] = payment
+        expense["status"] = "paid"
+        return dict(payment)
+
+
+def make_service(gateway):  # noqa: F811 - the defect replaces the correct factory
+    return DoublePayService(gateway)
